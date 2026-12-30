@@ -3,7 +3,7 @@
 
 **[Português](#português)** | **[English](#english)**
 
-[![Reprodução / Reproduction](https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods/actions/workflows/reproduce.yml/badge.svg)](https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods/actions/workflows/reproduce.yml)
+[![Reprodução / Reproduction](https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica/actions/workflows/reproduce.yml/badge.svg)](https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica/actions/workflows/reproduce.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-257de0)
 ![statsmodels](https://img.shields.io/badge/statsmodels-ARIMA%20%7C%20SARIMA-257de0)
 
@@ -61,8 +61,8 @@ Tabelas completas em [`results/pt`](results/pt): [raiz unitária](results/pt/tab
 ### Como reproduzir
 
 ```bash
-git clone https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods.git
-cd Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods
+git clone https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica.git
+cd Metodos-estatisticos-de-previsao-cesta-basica
 python -m venv .venv && source .venv/bin/activate   # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python src/run_all.py   # refaz dados, tabelas e gráficos
@@ -155,8 +155,8 @@ Full tables in [`results/en`](results/en): [unit roots](results/en/table1_unit_r
 ### How to reproduce
 
 ```bash
-git clone https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods.git
-cd Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods
+git clone https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica.git
+cd Metodos-estatisticos-de-previsao-cesta-basica
 python -m venv .venv && source .venv/bin/activate   # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python src/run_all.py   # rebuilds data, tables and charts
