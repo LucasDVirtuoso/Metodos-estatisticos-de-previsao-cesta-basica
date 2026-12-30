@@ -25,6 +25,24 @@
 | `ipca_index` | Número-índice do IPCA |
 | `cost_real` | Custo em reais de janeiro de 1995 |
 
+## Itens da cesta
+
+| Código em `basket_items.csv` | Português | Inglês | Quantidade mensal |
+|:--|:--|:--|--:|
+| `sugar` | Açúcar cristal | Crystal sugar | 3 kg |
+| `rice` | Arroz | Rice | 3 kg |
+| `coffee` | Café em pó | Ground coffee | 0,6 kg |
+| `wheat_flour` | Farinha de trigo | Wheat flour | 1,5 kg |
+| `beans` | Feijão preto | Black beans | 4,5 kg |
+| `milk` | Leite tipo C | Milk | 7,5 L |
+| `butter_margarine` | Manteiga ou margarina | Butter or margarine | 0,75 kg |
+| `oil_lard` | Óleo de soja ou banha | Soybean oil or lard | 0,9 L |
+| `bread` | Pão francês | Bread rolls | 120 un |
+| `banana` | Banana | Bananas | 7,5 kg |
+| `potato` | Batata | Potatoes | 6 kg |
+| `tomato` | Tomate | Tomatoes | 9 kg |
+| `beef` | Carne bovina de 2ª | Beef, second-grade cuts | 6 kg |
+
 ## Conferências
 
 - **Soma dos itens:** em 146 de 147 meses, os 13 itens somam o valor da série. A exceção é out/2007, com diferença de R$ 0,06.

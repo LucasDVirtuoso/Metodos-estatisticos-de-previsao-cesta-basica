@@ -1,4 +1,6 @@
-"""Unit root tests, ARIMA order selection and residual checks (January 1995 to July 2024)."""
+"""EN: Unit root tests, ARIMA order selection and residual checks (January 1995 to July 2024).
+PT: Testes de raiz unitária, escolha da ordem do ARIMA e análise dos resíduos (janeiro de 1995 a julho de 2024).
+"""
 from __future__ import annotations
 
 import itertools
@@ -19,7 +21,9 @@ SEASONAL = (0, 1, 1, 12)
 
 
 def unit_roots(y: pd.Series) -> list[dict]:
-    """ADF (H0: unit root) and KPSS (H0: stationary) with a constant and with a constant and trend."""
+    """EN: ADF (H0: unit root) and KPSS (H0: stationary) with a constant and with a constant and trend.
+    PT: ADF (H0: raiz unitária) e KPSS (H0: estacionária), com constante e com constante e tendência.
+    """
     out = []
     for name, x in {"level": y, "log": np.log(y), "diff": y.diff().dropna()}.items():
         for reg in ("c", "ct"):
@@ -29,7 +33,9 @@ def unit_roots(y: pd.Series) -> list[dict]:
 
 
 def order_grid(y: pd.Series, top: int = 3) -> list[dict]:
-    """AIC and BIC for every ARIMA(p,1,q) with p, q from 0 to ``top``, without drift."""
+    """EN: AIC and BIC for every ARIMA(p,1,q) with p, q from 0 to ``top``, without drift.
+    PT: AIC e BIC de cada ARIMA(p,1,q), com p e q de 0 a ``top``, sem termo de deriva.
+    """
     out = []
     for p, q in itertools.product(range(top + 1), repeat=2):
         m = ARIMA(y, order=(p, 1, q)).fit()
@@ -39,7 +45,9 @@ def order_grid(y: pd.Series, top: int = 3) -> list[dict]:
 
 def estimates(y: pd.Series) -> dict:
     m = ARIMA(y, order=ORDER).fit()
-    e = m.resid.iloc[1:]   # the first residual only reflects the start of the filter
+    # EN: the first residual only reflects the start of the filter
+    # PT: o primeiro resíduo reflete apenas o início do filtro
+    e = m.resid.iloc[1:]
     lb = acorr_ljungbox(e, lags=[12, 24], model_df=2)["lb_pvalue"]
     return {"coef": {k: float(v) for k, v in m.params.items()}, "se": {k: float(v) for k, v in m.bse.items()},
             "p": {k: float(v) for k, v in m.pvalues.items()}, "n": int(m.nobs), "aic": float(m.aic), "bic": float(m.bic),

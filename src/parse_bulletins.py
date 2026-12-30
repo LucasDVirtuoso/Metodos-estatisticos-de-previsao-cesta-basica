@@ -1,10 +1,16 @@
-"""Read the 13 item costs in the NEPE/UFSJ yearly bulletins (Word files, 1995-2009).
+"""EN: Read the 13 item costs in the NEPE/UFSJ yearly bulletins (Word files, 1995-2009).
 
 Needs LibreOffice (soffice) and Poppler (pdftotext). The output is already in
 data/processed/basket_items.csv, so this only has to run if the bulletins change.
 The 2008 and 2010 bulletins are pictures and are not parsed.
 
-Usage: python src/parse_bulletins.py
+PT: Lê o custo dos 13 itens nos boletins anuais do NEPE/UFSJ (arquivos Word, 1995-2009).
+
+Exige LibreOffice (soffice) e Poppler (pdftotext). O resultado já está em
+data/processed/basket_items.csv, então só é preciso rodar se os boletins mudarem.
+Os boletins de 2008 e 2010 são imagens e não são lidos.
+
+Usage | Uso: python src/parse_bulletins.py
 """
 from __future__ import annotations
 
@@ -24,7 +30,8 @@ CELL = re.compile(r"([A-Za-zÀ-ú][A-Za-zÀ-ú /]*?(?:\s?tipo \w+|\s?de ?2ª?\.?
 ITEMS = {"acucar": "sugar", "arroz": "rice", "cafe": "coffee", "farinha": "wheat_flour", "feijao": "beans", "leite": "milk",
          "margarina": "butter_margarine", "manteiga": "butter_margarine", "banha": "oil_lard", "oleo": "oil_lard", "pao": "bread",
          "banana": "banana", "batata": "potato", "tomate": "tomato", "carne": "beef"}
-# The September 1998 bulletin prints coffee as "307": the comma is missing
+# EN: the September 1998 bulletin prints coffee as "307": the comma is missing
+# PT: o boletim de setembro de 1998 traz o café como "307": falta a vírgula
 CORRECTIONS = {(1998, 9, "coffee"): 3.07}
 
 

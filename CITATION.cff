@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "Food basket price forecasting for São João del-Rei, Brazil (1995–2024)"
+title: "Métodos estatísticos de previsão: cesta básica / Statistical forecasting methods: food basket"
 message: "If you use this code or data, please cite this repository and NEPE/UFSJ as the source of the price data."
 type: software
 authors:
   - family-names: Virtuoso
     given-names: Lucas Duarte
     orcid: "https://orcid.org/0009-0004-3900-3767"
-repository-code: "https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica"
+repository-code: "https://github.com/LucasDVirtuoso/Metodos-estatisticos-de-previsao-cesta-basica-Food-basket-forecasting-methods"

@@ -1,4 +1,6 @@
-"""Shared paths and helpers."""
+"""EN: Shared paths and helpers.
+PT: Caminhos e funções de apoio.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,16 +14,22 @@ PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 LANGS = ("pt", "en")
-SAMPLE_END = "2024-07-01"   # last month used to select and estimate the models
+# EN: last month used to select and estimate the models
+# PT: último mês usado para escolher e estimar os modelos
+SAMPLE_END = "2024-07-01"
 
 
 def load_series() -> pd.DataFrame:
-    """Monthly series, January 1995 to November 2024, indexed by month."""
+    """EN: Monthly series, January 1995 to November 2024, indexed by month.
+    PT: Série mensal, de janeiro de 1995 a novembro de 2024, indexada por mês.
+    """
     return pd.read_csv(PROCESSED / "basket_real.csv", parse_dates=["date"]).set_index("date").asfreq("MS")
 
 
 def number(x: float, digits: int, lang: str) -> str:
-    """Format a number with the decimal and thousands marks of the language."""
+    """EN: Format a number with the decimal and thousands marks of the language.
+    PT: Formata o número com os separadores decimal e de milhar do idioma.
+    """
     if x is None or np.isnan(x):
         return "–"
     text = f"{x:,.{digits}f}"
@@ -35,7 +43,9 @@ def p_value(p: float, lang: str) -> str:
 
 
 def save_table(df: pd.DataFrame, name: str, lang: str, title: str, note: str) -> None:
-    """Write a table as CSV (for reuse) and Markdown (to read on GitHub)."""
+    """EN: Write a table as CSV (for reuse) and Markdown (to read on GitHub).
+    PT: Grava a tabela em CSV (para reúso) e em Markdown (para leitura no GitHub).
+    """
     folder = RESULTS / lang
     folder.mkdir(parents=True, exist_ok=True)
     df.to_csv(folder / f"{name}.csv", index=False)

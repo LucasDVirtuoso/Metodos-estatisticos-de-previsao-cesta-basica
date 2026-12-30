@@ -1,4 +1,6 @@
-"""Rebuild the data, tables and figures: python src/run_all.py (takes a few minutes)"""
+"""EN: Rebuild the data, tables and figures: python src/run_all.py (about a minute)
+PT: Refaz dados, tabelas e gráficos: python src/run_all.py (cerca de um minuto)
+"""
 import json
 
 import analysis

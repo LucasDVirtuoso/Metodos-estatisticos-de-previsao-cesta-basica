@@ -1,4 +1,6 @@
-"""Figures in Portuguese and English."""
+"""EN: Figures in Portuguese and English.
+PT: Gráficos em português e inglês.
+"""
 from __future__ import annotations
 
 import matplotlib

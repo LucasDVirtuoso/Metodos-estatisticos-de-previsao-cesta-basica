@@ -1,8 +1,14 @@
-"""Out-of-sample forecast evaluation with a rolling origin.
+"""EN: Out-of-sample forecast evaluation with a rolling origin.
 
 At each month of the test period every model is re-estimated with the data available
 up to that month and forecasts the next 12 months. Forecasts are compared with what
 happened in the SAME months, and with a naive forecast that repeats the last value.
+
+PT: Avaliação das previsões fora da amostra, com origem móvel.
+
+Em cada mês do período de teste, todos os modelos são reestimados com os dados disponíveis
+até ali e preveem os 12 meses seguintes. As previsões são comparadas com o que ocorreu nos
+MESMOS meses e com uma previsão ingênua, que repete o último valor.
 """
 from __future__ import annotations
 
@@ -17,7 +23,9 @@ from analysis import ORDER, SEASONAL
 from common import LANGS, SAMPLE_END, load_series, number, p_value, save_table
 
 warnings.filterwarnings("ignore")
-FIRST_ORIGIN = 284            # 80% of the 355 months used in the original split
+# EN: 80% of the 355 months, as in the original split
+# PT: 80% dos 355 meses, como na divisão original
+FIRST_ORIGIN = 284
 STEPS = 12
 HORIZONS = (1, 3, 6, 12)
 MODELS = ("naive", "seasonal_naive", "arima", "sarima")
@@ -33,7 +41,9 @@ def forecast(y: pd.Series, model: str, steps: int = STEPS) -> np.ndarray:
 
 
 def rolling_origin(df: pd.DataFrame) -> pd.DataFrame:
-    """One row per origin, model and horizon. Interpolated months are never used as origin or target."""
+    """EN: One row per origin, model and horizon. Interpolated months are never used as origin or target.
+    PT: Uma linha por origem, modelo e horizonte. Meses interpolados nunca são origem nem alvo.
+    """
     y, ok = df["cost_real"], df["interpolated"].eq(0).values
     rows = []
     for t in range(FIRST_ORIGIN, len(y)):
@@ -47,10 +57,13 @@ def rolling_origin(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def diebold_mariano(e1: np.ndarray, e2: np.ndarray, h: int) -> float:
-    """Two-sided p-value for equal absolute loss, with the Harvey-Leybourne-Newbold correction."""
+    """EN: Two-sided p-value for equal absolute loss, with the Harvey-Leybourne-Newbold correction.
+    PT: P-valor bilateral para perda absoluta igual, com a correção de Harvey-Leybourne-Newbold.
+    """
     d = np.abs(e1) - np.abs(e2)
     n, c = len(d), d - d.mean()
-    var = (c @ c + 2 * sum((1 - k / h) * (c[k:] @ c[:-k]) for k in range(1, h))) / n   # Bartlett weights keep it positive
+    # EN: Bartlett weights keep the variance positive | PT: os pesos de Bartlett mantêm a variância positiva
+    var = (c @ c + 2 * sum((1 - k / h) * (c[k:] @ c[:-k]) for k in range(1, h))) / n
     stat = d.mean() / np.sqrt(var / n) * np.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)
     return float(2 * stats.t.sf(abs(stat), n - 1))
 
@@ -70,7 +83,9 @@ def accuracy(fc: pd.DataFrame) -> list[dict]:
 
 
 def holdout(df: pd.DataFrame) -> dict:
-    """The four months released after the original study (August to November 2024)."""
+    """EN: The four months released after the original study (August to November 2024).
+    PT: Os quatro meses divulgados depois do estudo original (agosto a novembro de 2024).
+    """
     y = df["cost_real"]
     train, test = y.loc[:SAMPLE_END], y.loc[SAMPLE_END:].iloc[1:]
     out = {"months": [d.strftime("%Y-%m") for d in test.index], "actual": test.round(2).tolist(), "forecast": {}, "mape": {}}
