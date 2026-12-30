@@ -1,0 +1,8 @@
+Item,Value,Standard error,p-value
+AR(1),0.730,0.115,< 0.001
+MA(1),−0.847,0.092,< 0.001
+Variance,8.604,0.347,< 0.001
+"Ljung-Box, 12 lags",,,0.706
+"Ljung-Box, 24 lags",,,0.164
+"ARCH, 12 lags",,,0.984
+Jarque-Bera,,,< 0.001
